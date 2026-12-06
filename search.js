@@ -47,18 +47,18 @@
     const st = document.createElement('style'); st.id = 'ps-css'; st.textContent = CSS; document.head.appendChild(st);
   }
 
-  // opts: { after: 이 요소 뒤에 놓을 알약 버튼, items: () => [{name, sub, ...}], onPick(item), title }
+  // opts: { after: 이 요소 뒤에 놓을 알약 버튼, placeholder: 입력창 예시, items: () => [{name, sub, ...}], onPick(item), title }
   function init(opts) {
     injectCss();
     const btn = document.createElement('button');
     btn.className = 'pill ps-btn'; btn.id = 'searchBtn';
     btn.title = opts.title || '지명 검색'; btn.setAttribute('aria-label', opts.title || '지명 검색');
-    btn.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span>찾기</span>';
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span>찾아서 색칠하기</span>';
     opts.after.insertAdjacentElement('afterend', btn);
 
     const panel = document.createElement('div');
     panel.className = 'ps-panel'; panel.id = 'searchPanel';
-    panel.innerHTML = '<input class="ps-input" type="search" placeholder="이름 검색 (예: 가, ㄱ, 서울)" autocomplete="off" spellcheck="false"><div class="ps-hint"></div><ul class="ps-list"></ul>';
+    panel.innerHTML = '<input class="ps-input" type="search" placeholder="' + (opts.placeholder || '이름 검색') + '" autocomplete="off" spellcheck="false"><div class="ps-hint"></div><ul class="ps-list"></ul>';
     document.body.appendChild(panel);
     const input = panel.querySelector('input'), hint = panel.querySelector('.ps-hint'), list = panel.querySelector('.ps-list');
     let shown = [], sel = 0, all = null;

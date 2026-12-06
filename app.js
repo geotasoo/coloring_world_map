@@ -1044,6 +1044,14 @@
     requestDraw(); saveSoon();
   }
 
+  // 찾아서 고른 곳으로 화면을 옮겨요 (그 자리를 가운데에 두고, 너무 멀면 살짝 확대)
+  function panToFeature(f) {
+    const lon = f.properties.lx, lat = f.properties.ly; if (lon == null || lat == null) return;
+    const ee = isEE(), base = ee ? d3.geoEqualEarth().precision(0.5) : d3.geoMercator().precision(0);
+    const p = base.rotate([-lon, 0]).scale(1).translate([0, 0])([lon, lat]);
+    const sMin = ee ? sMinE : sMinM, ts = Math.min(sMin * MAX_ZOOM, Math.max(s, sMin * 2.5));
+    animateTo(ee ? { lon, s: ts, ex: W / 2 - ts * p[0], ey: H / 2 - ts * p[1] } : { lon, s: ts, cy: H / 2 - ts * p[1] });
+  }
   function paintTo(f, color) {
     const before = S.colors.get(f.id) || null;
     if (before === color) return;
@@ -1338,7 +1346,7 @@
   // ───────── 상단 버튼·확대 ─────────
   $('#undo').addEventListener('click', undo);
   // 지명 검색: 고른 나라를 지금 색으로 칠해요
-  PlaceSearch.init({ after: $('#legendBtn'), title: '지명 검색 (나라)', items: () => countries.map(f => ({ name: f.properties.ko, f })), onPick: it => paintTo(it.f, S.current) });
+  PlaceSearch.init({ after: $('#legendBtn'), placeholder: '예: 가나, ㄱ, 사우디', title: '찾아서 색칠하기 (나라)', items: () => countries.map(f => ({ name: f.properties.ko, f })), onPick: it => { paintTo(it.f, S.current); panToFeature(it.f); } });
   $('#redo').addEventListener('click', redo);
   $('#clear').addEventListener('click', () => {
     if (!S.colors.size) return showToast('지울 색이 없습니다');
