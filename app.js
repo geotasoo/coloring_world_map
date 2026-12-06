@@ -1337,6 +1337,8 @@
 
   // ───────── 상단 버튼·확대 ─────────
   $('#undo').addEventListener('click', undo);
+  // 지명 검색: 고른 나라를 지금 색으로 칠해요
+  PlaceSearch.init({ after: $('#legendBtn'), title: '지명 검색 (나라)', items: () => countries.map(f => ({ name: f.properties.ko, f })), onPick: it => paintTo(it.f, S.current) });
   $('#redo').addEventListener('click', redo);
   $('#clear').addEventListener('click', () => {
     if (!S.colors.size) return showToast('지울 색이 없습니다');
